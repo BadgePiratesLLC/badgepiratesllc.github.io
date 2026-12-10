@@ -6,6 +6,7 @@ on:
 permissions:
   contents: write
   pages: write
+  pull-requests: write
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -15,18 +16,44 @@ jobs:
         with: { node-version: '20' }
       - name: Promote drafts whose publish_on has arrived
         run: node .github/scripts/promote-drafts.mjs
-      - name: Commit & push if anything was promoted
+      # Nexus 8197a998: master now requires a PR (no direct pushes allowed,
+      # even for this bot), so promote via a branch + auto-merged PR instead
+      # of a bare `git push`. The merge still has to clear the required
+      # secret-gate "scan" check like any other PR.
+      - name: Commit, open PR, and merge once the secret-gate check passes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "badgepirates-autopublish[bot]"
             git config user.email "autopublish@badgepirates.com"
+            BRANCH="auto-publish/$(date +%Y%m%d-%H%M%S)"
+            git checkout -b "$BRANCH"
             git add -A
             git commit -m "Auto-publish: promote scheduled draft(s) to _posts"
-            git push
-            echo "PROMOTED=1" >> "$GITHUB_ENV"
             # Newly-promoted post slugs, one per line, for the live-check step below.
             git diff --name-only HEAD~1 HEAD -- _posts \
               | sed -E 's#^_posts/[0-9]{4}-[0-9]{2}-[0-9]{2}-(.*)\.md$#\1#' > /tmp/promoted_slugs.txt
+            git push -u origin "$BRANCH"
+            PR_URL=$(gh pr create --base master --head "$BRANCH" \
+              --title "Auto-publish: promote scheduled draft(s)" \
+              --body "Automated: promotes drafts whose publish_on has arrived.")
+            echo "opened $PR_URL"
+            gh pr merge "$PR_URL" --squash --delete-branch --auto
+            # Poll (same backoff style as the live-check below) until GitHub
+            # actually merges it once the required check passes.
+            merged=0
+            for backoff in 15 15 30 30 60 60; do
+              sleep "$backoff"
+              state=$(gh pr view "$PR_URL" --json state -q .state)
+              echo "  PR state: $state"
+              if [ "$state" = "MERGED" ]; then merged=1; break; fi
+            done
+            if [ "$merged" != "1" ]; then
+              echo "::error::$PR_URL did not merge after polling — secret-gate check may have failed or is still pending"
+              exit 1
+            fi
+            echo "PROMOTED=1" >> "$GITHUB_ENV"
           else
             echo "No drafts due today."
           fi
