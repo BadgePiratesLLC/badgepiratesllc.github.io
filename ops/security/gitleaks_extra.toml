@@ -1,0 +1,99 @@
+# gitleaks config for ops/security/secret_scan.mjs — default ruleset + fleet gaps.
+#
+# Nexus 2f9fffa3 (2026-11-02, GTIG LLMJacking follow-up): live-tested against
+# gitleaks v8.30.1 with our REAL stored credentials (values never printed):
+#   sk-ant-api03-  -> default rule anthropic-api-key        (caught)
+#   hf_            -> default rule huggingface-access-token (caught, but secret_scan
+#                     dropped it: rule ID was not in TICKET_RULE_IDS)
+#   sk-ant-oat01-  -> NO default rule (Claude OAuth token) -> anthropic-oauth-token below
+#   Vapi (bare UUID) -> only generic-api-key, not ticketed -> accepted blind spot
+# Separately, GOCSPX- and sbp_ were "covered" only by secret_scan's SECRET_PATTERNS,
+# which filters gitleaks' own findings; with no gitleaks rule they were never
+# produced, so they were never caught either. Rules below give gitleaks a finding to emit.
+#
+# Nexus a19e0648 (2026-11-02): the Mailchimp key hardcoded in
+# scripts/mailchimp-to-listmonk.js (commit 240854ff) leaked publicly and was
+# auto-revoked by Mailchimp. Confirmed gitleaks v8.30.1 (default + this file,
+# pre-fix) has NO rule for Mailchimp's format at all — the exact value would
+# have landed clean. mailchimp-api-key below closes that gap.
+#
+# Every rule here MUST also appear in TICKET_RULE_IDS and in the runtime canary
+# (secret_scan.mjs --selftest), or it is decoration.
+#
+# Nexus 3a101a1c (2026-12-09, deploy-script secret gate on .plist files):
+# the 4 rules below whose trailing-context class was `[\x60'"\s;]` missed a
+# secret sitting directly against a non-quote delimiter — e.g. a plist's
+# `<string>GOCSPX-...</string>`, where `<` follows the value with no
+# intervening quote/space. secret_scan.mjs's own canary never caught this
+# because it only ever wraps canaries as `deploy_value: "VALUE"` (always
+# quote-terminated). Widened the class to also accept `, ) ] } < >` so a
+# value butting up against XML/JSON/arglist syntax still matches. Live-tested
+# against a fake plist before and after this change.
+
+title = "BadgePirates secret_scan — default + fleet extras"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "anthropic-oauth-token"
+description = "Anthropic / Claude OAuth access or refresh token (sk-ant-oat01- / sk-ant-ort01-). Not in gitleaks defaults as of v8.30.1."
+regex = '''\b(sk-ant-o[ar]t\d{2}-[A-Za-z0-9_\-]{80,120})(?:[\x60'"\s;,)\]}<>]|\\[nr]|$)'''
+entropy = 3
+keywords = ["sk-ant-oat", "sk-ant-ort"]
+
+[[rules]]
+id = "google-oauth-client-secret"
+description = "Google OAuth client secret (GOCSPX-). Distinct from gcp-api-key (AIza...). Not in gitleaks defaults."
+regex = '''\b(GOCSPX-[A-Za-z0-9_\-]{24,40})(?:[\x60'"\s;,)\]}<>]|\\[nr]|$)'''
+entropy = 3
+keywords = ["gocspx-"]
+
+[[rules]]
+id = "supabase-pat"
+description = "Supabase personal access token (sbp_). Not in gitleaks defaults."
+regex = '''\b(sbp_[a-f0-9]{40})\b'''
+entropy = 3
+keywords = ["sbp_"]
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase project secret API key (sb_secret_), the service_role replacement. Not in gitleaks defaults."
+regex = '''\b(sb_secret_[A-Za-z0-9_\-]{20,80})(?:[\x60'"\s;,)\]}<>]|\\[nr]|$)'''
+entropy = 3
+keywords = ["sb_secret_"]
+
+[[rules]]
+id = "notion-legacy-integration-token"
+description = "Legacy Notion integration token (secret_ + 43). Defaults only cover the newer ntn_ format (notion-api-token)."
+regex = '''\b(secret_[A-Za-z0-9]{43})\b'''
+entropy = 4
+keywords = ["secret_"]
+
+[[rules]]
+id = "mailchimp-api-key"
+description = "Mailchimp API key (32 lowercase-hex chars + '-' + datacenter pod, e.g. -us13). Not in gitleaks defaults as of v8.30.1. Nexus a19e0648: the leaked/revoked key had this exact shape. keywords is NOT optional here — omitting it with useDefault=true silently drops every match (gitleaks builds a global keyword prefilter once ANY rule declares keywords; a rule with none never gets tried). Live-tested."
+regex = '''\b([a-f0-9]{32}-[a-z]{2,3}[0-9]{1,2})\b'''
+entropy = 2.5
+keywords = ["-us"]
+
+[[rules]]
+id = "openai-api-key-dash-tail"
+description = "OpenAI project/svcacct/admin key whose final char is '-'. The default openai-api-key rule (v8.30.1) has an inner \\b after the suffix, which cannot match between a trailing '-' and a following quote/space, so ~1/64 of real keys slip through. Found by Carla QA on Nexus 2f9fffa3. Scoped to the dash tail only so normal keys don't double-report."
+regex = '''\b(sk-(?:proj|svcacct|admin)-(?:[A-Za-z0-9_-]{74}|[A-Za-z0-9_-]{58})T3BlbkFJ(?:[A-Za-z0-9_-]{73}|[A-Za-z0-9_-]{57})-)(?:[\x60'"\s;,)\]}<>]|\\[nr]|$)'''
+entropy = 3
+keywords = ["t3blbkfj"]
+
+# Nexus e3fc8423: Kevin's Discord account snowflake (555554000741597195),
+# hardcoded as KEVIN_DISCORD_USER_ID in ops/cortex_chat_server.mjs,
+# ops/call_jared_passphrase_rotate.mjs, ops/dnd_codex_sync.mjs, and now
+# ops/kevin_inbox_capture.mjs — needed to open a DM channel / filter his
+# messages in a guild. A Discord user id is a public identifier (visible to
+# anyone in a shared server, like a username), not a credential; the
+# default discord-client-id rule flags it purely on digit-count + low
+# entropy with no way to tell it apart from an actual OAuth app client id.
+[allowlist]
+description = "Known non-secret values that coincidentally match a gitleaks rule."
+regexes = [
+  '''555554000741597195''',
+]

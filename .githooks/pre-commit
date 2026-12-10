@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Pre-commit secret scan — blocks a commit if gitleaks finds a likely secret
+# in the staged diff. Added after Nexus a19e0648 (hardcoded Mailchimp key in
+# scripts/mailchimp-to-listmonk.js leaked and was auto-revoked).
+#
+# Uses the same gitleaks binary + extra ruleset (ops/security/gitleaks_extra.toml,
+# "-c extra" per Nexus 2f9fffa3/02591a4f) as the weekly org-wide secret_scan.mjs,
+# so a secret caught here is a secret the weekly scan would also catch — just
+# before it ever reaches git history instead of after.
+#
+# Enabled by `git config core.hooksPath .githooks` (set automatically by
+# `npm install` via package.json's "prepare" script; run it once by hand on a
+# clone that skips npm install).
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+CONFIG="$REPO_ROOT/ops/security/gitleaks_extra.toml"
+
+GITLEAKS_BIN="$(command -v gitleaks || true)"
+if [ -z "$GITLEAKS_BIN" ]; then
+  for p in /opt/homebrew/bin/gitleaks /usr/local/bin/gitleaks "$HOME/.local/bin/gitleaks" /c/BadgePirates/tools/gitleaks/gitleaks.exe; do
+    if [ -x "$p" ]; then GITLEAKS_BIN="$p"; break; fi
+  done
+fi
+
+if [ -z "$GITLEAKS_BIN" ]; then
+  echo "pre-commit: gitleaks not found (checked PATH, /opt/homebrew/bin, /usr/local/bin, ~/.local/bin, /c/BadgePirates/tools/gitleaks)." >&2
+  echo "Refusing to commit without a secret scan. Install with: brew install gitleaks" >&2
+  exit 1
+fi
+
+set +e
+"$GITLEAKS_BIN" protect --staged --redact -v -c "$CONFIG" --source "$REPO_ROOT"
+status=$?
+set -e
+
+if [ "$status" -ne 0 ]; then
+  echo "" >&2
+  echo "pre-commit: gitleaks found a likely secret in the staged changes (redacted above). Commit blocked." >&2
+  echo "Fix the finding (move the secret to skippy-secret / env var) or, if this is a genuine false" >&2
+  echo "positive, ask before bypassing with 'git commit --no-verify'." >&2
+fi
+
+# Nexus raw-write gate (Nexus b5bf3789, M3-T0): refuse a staged fetch/curl/
+# requests write to the Nexus API outside ops/nexus_lib.mjs. Static, no
+# network. Same script CI runs (.github/workflows/nexus-raw-write-gate.yml).
+GATE="$REPO_ROOT/ops/nexus_raw_write_gate.mjs"
+if [ -f "$GATE" ]; then
+  NODE_BIN="$(command -v node || true)"
+  for p in /opt/homebrew/bin/node /usr/local/bin/node; do
+    [ -z "$NODE_BIN" ] && [ -x "$p" ] && NODE_BIN="$p"
+  done
+  if [ -z "$NODE_BIN" ]; then
+    echo "pre-commit: node not found — cannot run ops/nexus_raw_write_gate.mjs. Commit blocked." >&2
+    status=1
+  else
+    set +e
+    "$NODE_BIN" "$GATE" --staged --root "$REPO_ROOT"
+    gate_status=$?
+    set -e
+    [ "$gate_status" -ne 0 ] && status=1
+  fi
+fi
+
+# main() import-guard lint (Nexus 9aca2710, M3-T4): a staged ops/**/*.mjs that
+# runs main() at module load must be behind an entrypoint guard
+# (isEntrypoint(import.meta.url), ops/lib/is_entrypoint.mjs). Static, no network.
+# Same script CI runs (.github/workflows/main-guard-lint.yml).
+MGL="$REPO_ROOT/ops/main_guard_lint.mjs"
+if [ -f "$MGL" ] && [ -n "${NODE_BIN:-}" ]; then
+  set +e
+  "$NODE_BIN" "$MGL" --staged --root "$REPO_ROOT"
+  mgl_status=$?
+  set -e
+  [ "$mgl_status" -ne 0 ] && status=1
+fi
+
+exit "$status"
