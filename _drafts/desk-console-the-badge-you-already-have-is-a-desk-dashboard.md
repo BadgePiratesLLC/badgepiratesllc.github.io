@@ -16,10 +16,17 @@ badge you already have, in the stand you already have.
 
 ![The desk console showing weather, a world clock, a stock, crypto, an office temperature reading, and a Home Assistant light tile](/images/DeskConsole_Tiles_2026-11.jpg)
 
-That's a real badge on my desk right now. Six cards: Kansas City weather, a world clock, AAPL,
-OpenAI's per-token cost, my office temperature, and a bookshelf light I can tap to turn on and off.
+That's a real badge on my desk, six cards on screen at the time: Kansas City weather, a world
+clock, AAPL, OpenAI's per-token cost, my office temperature, and a bookshelf light I can tap to
+turn on and off. We've since widened the grid to 3x3, so a page holds eight cards now.
 <!-- source: photo itself, v231-tiles.jpg; HA bookshelf light + office temp confirmed in bulletin
-     2026-11-26T00:30 (Gilfoyle, Nexus 64644fa0) and 2026-11-26T19:02 (Gilfoyle, Nexus f97e9709) -->
+     2026-11-26T00:30 (Gilfoyle, Nexus 64644fa0) and 2026-11-26T19:02 (Gilfoyle, Nexus f97e9709).
+     Grid change per Nexus 474052c6: Kevin asked for the denser 3x3 (11-27 "i really liked the 3x3
+     buttons"), shipped as firmware 2.4.2 (Nexus 474052c6, Gilfoyle closeout 2026-11-29): 3 cols x
+     3 rows, center tile = clock/pairing status, 8 user cards/page, confirmed via CardApp.h:100
+     TILES_PER_PAGE=8 and live device check. Six-cards-per-screen was never a regression -- 3x2/6
+     was the original Kevin-approved design (Nexus 4ea60fad, 2026-11-25); not a 281ee5a2 issue,
+     which only moves per-card placement, not tile count. -->
 
 Here's what's actually running under those tiles:
 
