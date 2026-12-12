@@ -49,28 +49,31 @@ talks to the badge over the network. It's the same badge hardware we've been shi
 We just gave it a second job.
 <!-- source: task description; badge-console-host releases v0.1.4-v0.1.7, Dinesh bulletin posts -->
 
-## What's coming before this actually ships
+## What's landed since the first draft of this post
 
-This post is going up before the feature is fully buttoned up, on purpose. A few things are still
-in flight and need to land before we call this launched:
+A few things that were still in flight when we started writing this are done now:
 
-- An add-card screen, so you can set up your own tiles (more than one stock, more than one city,
-  more than one clock) without us doing it for you.
-  <!-- source: Nexus 281ee5a2, "In Progress" as of 2026-11-26 -->
-- A tap-and-navigation fix. Right now a tap can take a couple seconds to register, which isn't
-  good enough for something sitting on a desk.
-  <!-- source: Nexus de310768, queued as of 2026-11-26, "Desk console UI freezes for seconds after
-       a tap/back" -->
-- An easier way to get to the second page of cards, and a real settings screen behind the gear
-  icon instead of the pairing screen.
-  <!-- source: Nexus b72414ab, queued as of 2026-11-26 -->
-- The code going public. The host app and the on-badge firmware are both going open source, and
-  we're cleaning up the repos first (README, license, a build-and-flash guide, and a pass to make
-  sure nothing that shouldn't be public is sitting in the history).
-  <!-- source: Nexus 129c50c9, queued as of 2026-11-26; repo links held until that ticket lands -->
+- You can add your own tiles. Set up more than one stock, more than one city, more than one
+  clock, right from the host app, no waiting on us.
+  <!-- source: Nexus 05eaf268, Dinesh closeout 2026-11-27T23:34, v0.1.9 verified live on Kevin's
+       PC, every card type (stocks/worldclock/sports/homeassistant) bindable via PR #15 -->
+- The multi-second tap lag is gone. There's still a small delay on some taps, which is its own
+  smaller ticket, but the freeze this post was originally going to complain about is fixed.
+  <!-- source: Nexus de310768, Jared closeout 2026-12-02T03:46, Kevin's own on-device check
+       2026-12-01 ~21:15 CT on firmware v2.5.0: "it lags just a bit" vs. the prior multi-second
+       freeze; residual delay split to its own ticket -->
+- Getting to the second page of cards is a real tap target now, and the gear icon opens an actual
+  settings screen instead of dropping you back into pairing.
+  <!-- source: Nexus b72414ab, Dinesh closeout 2026-11-26T21:33, firmware v2.3.6, QACode_27 PR #17 -->
+- The code is public. `badge-console-host` and `badge-desk-console-firmware` are both up on
+  GitHub under BadgePiratesLLC, MIT licensed.
+  <!-- source: Nexus 129c50c9; gh repo view confirms both repos PUBLIC, 2026-12-12 -->
 
-We'll drop the repo links here once they're public. If you want to poke at it early or tell us
-what tile you want next, that's exactly the kind of feedback we're asking for.
+[badge-console-host](https://github.com/BadgePiratesLLC/badge-console-host) ·
+[badge-desk-console-firmware](https://github.com/BadgePiratesLLC/badge-desk-console-firmware)
+
+If you want to poke at it or tell us what tile you want next, that's exactly the kind of feedback
+we're asking for.
 
 ## What's next after that
 
