@@ -1,7 +1,7 @@
 ---
+date: 2026-12-16
 layout: post
 title: "The badge you already have is a desk dashboard now"
-publish_on: 2026-12-16
 categories: [hardware, badges, desk-console]
 author: Kevin Bennett
 ---
