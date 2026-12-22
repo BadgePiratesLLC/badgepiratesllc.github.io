@@ -37,7 +37,7 @@ that are different.
 5. Click **Install**. Don't unplug the badge or close the tab while this
    runs.
 6. When it finishes, your badge should restart on its own running the new
-   firmware. **Desk Console badges do not restart on their own** — see that
+   firmware. **Desk Console badges do not restart on their own.** See that
    badge's guide for the one extra button press needed.
 
 ## If nothing happens

@@ -11,7 +11,7 @@ DRAFT: not yet approved. Untested steps are marked. Do not publish.
 The same desk console experience as the CC13 build, on CC15 hardware. CC15
 has no Enter/Back navigation buttons. [NEEDS BUCKY/CARLA: whether the
 touchscreen is populated and works on this board is not yet confirmed on a
-built unit — leave this unstated until someone checks a real badge.]
+built unit. Leave this unstated until someone checks a real badge.]
 
 **Only flash this onto CC15 desk console hardware.** Don't flash it onto a
 CC13 or CC14 unit, or onto a QA Test Badge / LoRa bench unit built on the

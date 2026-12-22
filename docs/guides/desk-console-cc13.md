@@ -37,9 +37,7 @@ saved Wi-Fi and pairing information along with the old firmware.
 
 ## Setting up Wi-Fi and pairing with your computer
 
-This badge has a guided Wi-Fi setup flow and checks for its own updates. We
-haven't written the owner-facing steps for that yet; they're coming in a
-later guide.
+Not yet written. Coming in a later guide.
 
 ## Charging and battery
 

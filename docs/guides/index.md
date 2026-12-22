@@ -49,9 +49,9 @@ If you own one of these and need help, say so and we will add it here.
 
 - **Wi-Fi setup.** No shipped badge sets up Wi-Fi through a guided flow yet.
   We will add this once it exists and is confirmed working.
-- **Over-the-air (OTA) updates.** A few badges can receive updates without a
-  cable once they're set up, but there's no owner-facing instructions for
-  that yet either. Coming later.
+- **Over-the-air (OTA) updates.** No badge on this list updates itself
+  without a cable yet. We will add this once it exists and is confirmed
+  working.
 - **Marauder and community-app version updates**, and "how to switch to a
   different app on your badge and go back," beyond what's already in each
   badge's own guide above.
@@ -62,7 +62,7 @@ If you own one of these and need help, say so and we will add it here.
   charging looks like, and what a dead/won't-turn-on badge looks like versus
   one that's just unplugged. None of the per-badge guides have this yet.
 - **Dinesh:** confirm hardware generation (CC13/CC14/CC15/other) for
-  "2025 Basic QA Code" and "CactusCon 2025" — not stated anywhere we found in
+  "2025 Basic QA Code" and "CactusCon 2025". Not stated anywhere we found in
   code or comments.
 - **Carla:** walk each guide on the real hardware listed and mark it tested
   or leave the "untested" flag in place.
