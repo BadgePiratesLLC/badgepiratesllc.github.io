@@ -32,10 +32,18 @@ know, like losing saved settings]
 
 ## Charging and battery
 
-[NEEDS BUCKY: does this badge have a battery, and if so what does charging
-look like]
+This board takes two 14500 cells in a removable side bay. Charging is over
+USB-C through an LTC4054 Li-ion charger, with a charge light and a power
+light built in. An On/Off switch controls the battery, and a fuel gauge
+chip tracks charge level. The battery cover can ship blank, so a unit may
+arrive with no cells fitted. [UNTESTED: running on USB power alone with no
+cells fitted, and what the charge light does with no cell, have not been
+confirmed on a built unit.]
 
 ## If it won't start
 
 Work through the [general "nothing happened" list](/guides/flashing/#if-nothing-happens)
-first. [NEEDS BUCKY: any badge-specific "won't start" symptom]
+first. Check that the On/Off switch is on, and that cells are fitted and
+charged, or that USB power is connected, and that the cable carries data or
+at least power (a charge-only cable may not be enough for the charger).
+[NEEDS CARLA: any other badge-specific "won't start" symptom]

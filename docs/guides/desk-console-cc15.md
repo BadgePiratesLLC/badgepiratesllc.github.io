@@ -9,8 +9,9 @@ DRAFT: not yet approved. Untested steps are marked. Do not publish.
 ## What this is
 
 The same desk console experience as the CC13 build, on CC15 hardware. CC15
-has no Enter/Back navigation buttons: the touchscreen is the only way to
-navigate once it's running.
+has no Enter/Back navigation buttons. [NEEDS BUCKY/CARLA: whether the
+touchscreen is populated and works on this board is not yet confirmed on a
+built unit — leave this unstated until someone checks a real badge.]
 
 **Only flash this onto CC15 desk console hardware.** Don't flash it onto a
 CC13 or CC14 unit, or onto a QA Test Badge / LoRa bench unit built on the
@@ -34,8 +35,9 @@ not been confirmed on real CC15 hardware]
 
 ## Navigating with no Enter/Back buttons
 
-Everything after setup is touchscreen-only on this board. [NEEDS DINESH/BUCKY:
-anything an owner should know here beyond "use the touchscreen"]
+[NEEDS BUCKY/CARLA/DINESH: how an owner navigates on this board, once we
+confirm whether the touchscreen is populated and working. Don't publish this
+section until that's settled.]
 
 ## Setting up Wi-Fi and pairing with your computer
 
@@ -43,11 +45,17 @@ Not yet written. Coming in a later guide.
 
 ## Charging and battery
 
-[NEEDS BUCKY: does this badge have a battery, and if so what does charging
-look like]
+This badge's PCB title block calls out a "Lipo Charger / 14500 Battery x2 /
+Fuel Gauge" design: an LTC4054ES5-4.2 Li-ion charger and a 14500 battery
+footprint, the same battery family as the CC14 desk console. [UNTESTED: the
+exact cell count and what the charge LED does have not been confirmed on a
+built unit.]
 
 ## If it won't start
 
 Work through the [general "nothing happened" list](/guides/flashing/#if-nothing-happens)
 first, then make sure you did the BOOT + RESET step above before clicking
-Connect. [NEEDS BUCKY: any badge-specific "won't start" symptom]
+Connect. Check that any battery cells are fitted and charged, or that USB
+power is connected, and that the charger cable carries data or at least
+power (a charge-only cable may not be enough for the LTC4054 charger).
+[NEEDS BUCKY/CARLA: any other badge-specific "won't start" symptom]
