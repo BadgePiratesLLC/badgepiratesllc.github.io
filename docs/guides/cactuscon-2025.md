@@ -15,7 +15,8 @@ The official badge for CactusCon 2025, built on an ESP32-S3.
 Follow the [shared flashing guide](/guides/flashing/) and pick **CactusCon
 2025** from the dropdown. No extra button presses are known to be needed for
 this badge; it resets itself when the browser asks it to.
-[UNTESTED: confirm on real hardware]
+[UNTESTED: confirm on real hardware] If it doesn't reset on its own, hold
+BOOT, tap RESET, then let go of BOOT, and try Connect again.
 
 If you see a red warning that the firmware is too large for this badge,
 that's a known issue with this specific build, not your cable or computer.

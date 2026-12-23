@@ -26,14 +26,19 @@ with what's on screen, that's the known issue, not something you did wrong.
 Follow the [shared flashing guide](/guides/flashing/) and pick **WiFi
 Marauder (CC13 / BSidesKC25)** from the dropdown. No extra button presses
 are known to be needed for this badge; it resets itself when the browser
-asks it to. [UNTESTED: confirm on real hardware, including the touch issue
-above]
+asks it to. [UNTESTED: confirm on real hardware through this web flasher.
+The screen and touch fix were checked on a real CC13 badge, but only
+through a different, developer-only flashing method, not through this
+page.] If it doesn't reset on its own, hold BOOT, tap RESET, then let go of
+BOOT, and try Connect again.
 
 ## Going back to your event badge
 
-[NEEDS DINESH: does going back to the event firmware just mean flashing it
-again from its own guide page, or is there anything else an owner needs to
-know, like losing saved settings]
+Going back just means flashing your event firmware again from its own
+guide page. A normal flash leaves your saved settings alone. If you pick
+**Erase** on the flashing page instead of a normal flash, that wipes saved
+Wi-Fi and pairing information, which is also the recovery step if WiFi
+Marauder won't start right.
 
 ## Charging and battery
 

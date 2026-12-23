@@ -22,13 +22,17 @@ upside down and touch will be mirrored.
 Follow the [shared flashing guide](/guides/flashing/) and pick **WiFi
 Marauder (CC14 / BSidesKC26)** from the dropdown. No extra button presses
 are known to be needed for this badge; it resets itself when the browser
-asks it to. [UNTESTED: confirm on real hardware]
+asks it to. [UNTESTED: confirm on real hardware; this build has not yet
+been flashed to a physical CC14 badge] If it doesn't reset on its own, hold
+BOOT, tap RESET, then let go of BOOT, and try Connect again.
 
 ## Going back to your event badge
 
-[NEEDS DINESH: does going back to the event firmware just mean flashing it
-again from its own guide page, or is there anything else an owner needs to
-know, like losing saved settings]
+Going back just means flashing your event firmware again from its own
+guide page. A normal flash leaves your saved settings alone. If you pick
+**Erase** on the flashing page instead of a normal flash, that wipes saved
+Wi-Fi and pairing information, which is also the recovery step if WiFi
+Marauder won't start right.
 
 ## Charging and battery
 

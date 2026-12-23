@@ -15,7 +15,8 @@ The official badge for BSidesKC 2025.
 Follow the [shared flashing guide](/guides/flashing/) and pick **BSidesKC
 25** from the dropdown. No extra button presses are known to be needed for
 this badge; it resets itself when the browser asks it to.
-[UNTESTED: confirm on real hardware]
+[UNTESTED: confirm on real hardware] If it doesn't reset on its own, hold
+BOOT, tap RESET, then let go of BOOT, and try Connect again.
 
 ## Charging and battery
 
