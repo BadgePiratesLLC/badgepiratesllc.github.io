@@ -51,8 +51,10 @@ Most of the time it's one of these three things, in this order:
    reset themselves when the browser asks them to. If your badge's guide
    says to hold a button, do that before clicking Connect, not after.
 
-If you've tried all three and it still doesn't work, [UNTESTED: where should
-an owner report this? needs an answer before this goes live].
+If you've tried all three and it still doesn't work, email
+admin@badgepirates.com. Tell us your badge's name, your computer's
+operating system, which browser you used, and the exact message you saw, if
+any.
 
 ## A message that says firmware is "too large" for this badge
 

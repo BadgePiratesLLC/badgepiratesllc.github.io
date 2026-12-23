@@ -24,16 +24,13 @@ See the [shared guide's note on that message](/guides/flashing/#a-message-that-s
 
 ## Charging and battery
 
-Bucky has no schematic or bill of materials for this specific badge, so we
-can't state its battery setup or exact hardware generation yet. The
-firmware only tells us it's an ESP32-S3 with an optional MAX17048 fuel
-gauge chip. [NEEDS BUCKY/DINESH/KEVIN: battery and charging details, and
-which board generation (CC13/CC14/CC15/other) this is.]
+We don't have confirmed battery details for this badge yet. The firmware
+only tells us it's an ESP32-S3 with an optional MAX17048 fuel gauge chip.
 
 ## If it won't start
 
 Work through the [general "nothing happened" list](/guides/flashing/#if-nothing-happens)
-first. [NEEDS BUCKY: any badge-specific "won't start" symptom]
+first.
 
 ## Switching apps / going back
 

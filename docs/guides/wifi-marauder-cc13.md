@@ -54,6 +54,5 @@ confirmed on a built unit.]
 
 Work through the [general "nothing happened" list](/guides/flashing/#if-nothing-happens)
 first. Check that the On/Off switch is on, and that cells are fitted and
-charged, or that USB power is connected, and that the cable carries data or
-at least power (a charge-only cable may not be enough for the charger).
-[NEEDS CARLA: any other badge-specific "won't start" symptom]
+charged, or that USB power is connected. A charge-only cable can power the
+badge but can't be used to flash it.

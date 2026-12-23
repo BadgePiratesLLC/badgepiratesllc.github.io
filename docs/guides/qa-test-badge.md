@@ -27,9 +27,8 @@ mode on its own:
 
 ## Charging and battery
 
-This badge's PCB title block calls out a "Lipo Charger / 14500 Battery x2 /
-Fuel Gauge" design: an LTC4054ES5-4.2 Li-ion charger and a 14500 battery
-footprint, the same battery family as the CC14 desk console. [UNTESTED: the
+This badge has an LTC4054ES5-4.2 Li-ion charger and a 14500 battery
+footprint, the same battery family as the desk console. [UNTESTED: the
 exact cell count and what the charge LED does have not been confirmed on a
 built unit.]
 
@@ -38,10 +37,8 @@ built unit.]
 Work through the [general "nothing happened" list](/guides/flashing/#if-nothing-happens)
 first, then make sure you did the BOOT + RESET step above before clicking
 Connect. Check that any battery cells are fitted and charged, or that USB
-power is connected, and that the charger cable carries data or at least
-power (a charge-only cable may not be enough for the LTC4054 charger).
-[NEEDS BUCKY/CARLA: any other badge-specific "won't start" symptom, e.g. a
-light that should turn on]
+power is connected. A charge-only cable can power the badge but can't be
+used to flash it.
 
 ## Switching apps / going back
 
