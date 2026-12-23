@@ -1,0 +1,37 @@
+---
+layout: page
+title: "Guide: 2025 Basic QA Code"
+permalink: /guides/2025-basic-qa-code/
+---
+
+DRAFT: not yet approved. Untested steps are marked. Do not publish.
+
+## What this is
+
+A QA build for the base board, from 2025.
+
+## How to flash it
+
+Follow the [shared flashing guide](/guides/flashing/) and pick **2025 Basic
+QA Code** from the dropdown. No extra button presses are known to be needed
+for this badge; it resets itself when the browser asks it to.
+[UNTESTED: confirm on real hardware] If it doesn't reset on its own, hold
+BOOT, tap RESET, then let go of BOOT, and try Connect again.
+
+If you see a red warning that the firmware is too large for this badge,
+that's a known issue with this specific build, not your cable or computer.
+See the [shared guide's note on that message](/guides/flashing/#a-message-that-says-firmware-is-too-large-for-this-badge).
+
+## Charging and battery
+
+We don't have confirmed battery details for this badge yet. The firmware
+only tells us it's an ESP32-S3 with an optional MAX17048 fuel gauge chip.
+
+## If it won't start
+
+Work through the [general "nothing happened" list](/guides/flashing/#if-nothing-happens)
+first.
+
+## Switching apps / going back
+
+[Not yet written. Coming once we confirm this page against real hardware.]
